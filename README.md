@@ -31,6 +31,6 @@ ros2 run tomato_perception perception_node
 - Add -> Marker -> Topic: `/tomato_markers`
 
 ## Roadmap
-See `01-roadmap-2weeks.md`.
+See `repo/01-roadmap-2weeks.md`.
 
 

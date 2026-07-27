@@ -45,3 +45,19 @@
 - Remember to source both:
   - `/opt/ros/humble/setup.bash`
   - `install/setup.bash`
+
+
+
+
+## Next: D2 plan
+- Add launch file to start perception node
+- Add integration test (launch_testing): should receive `/tomato_markers` within 3 seconds
+- Set up GitHub Actions CI for build + test
+
+## Next: D3 plan
+- Implement `tomato_executor` node:
+  - subscribe `/tomato_target`
+  - queue targets + pop sequentially
+  - publish `current_target` marker
+  - log basic metrics (queue length, switch period)
+- (Optional) start Dockerfile skeleton

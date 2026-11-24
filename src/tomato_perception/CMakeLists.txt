@@ -29,4 +29,15 @@ ament_target_dependencies(perception_node rclcpp visualization_msgs geometry_msg
 install(TARGETS perception_node
   DESTINATION lib/${PROJECT_NAME})
 
+install(DIRECTORY launch
+  DESTINATION share/${PROJECT_NAME}
+)
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  find_package(launch_testing_ament_cmake REQUIRED)
+
+  add_launch_test(test/test_perception_launch.py TIMEOUT 10)
+endif()
+
+
 ament_package()

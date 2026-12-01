@@ -29,5 +29,10 @@ if(BUILD_TESTING)
   ament_add_gtest(test_target_utils test/test_target_utils.cpp)
   ament_target_dependencies(test_target_utils geometry_msgs)
 endif()
+install(
+  DIRECTORY include/
+  DESTINATION include
+)
 
+ament_export_include_directories(include)
 ament_package()

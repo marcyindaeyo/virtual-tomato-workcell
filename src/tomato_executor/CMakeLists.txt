@@ -11,6 +11,7 @@ find_package(ament_cmake REQUIRED)
 # further dependencies manually.
 find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
+  find_package(tomato_core REQUIRED)
 # find_package(<dependency> REQUIRED)
 
 if(BUILD_TESTING)
@@ -26,12 +27,15 @@ if(BUILD_TESTING)
 endif()
 
 add_executable(executor_node src/executor_node.cpp)
-ament_target_dependencies(executor_node rclcpp geometry_msgs)
+ament_target_dependencies(executor_node rclcpp geometry_msgs tomato_core)
 
 install(TARGETS
   executor_node
   DESTINATION lib/${PROJECT_NAME}
 )
-
+install(
+  DIRECTORY launch
+  DESTINATION share/${PROJECT_NAME}
+)
 
 ament_package()

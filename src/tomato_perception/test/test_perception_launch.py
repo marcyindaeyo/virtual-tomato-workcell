@@ -32,6 +32,7 @@ def generate_test_description():
 
 
 class TestTomatoMarkers(unittest.TestCase):
+
     @classmethod
     def setUpClass(cls):
         rclpy.init()
@@ -59,5 +60,5 @@ class TestTomatoMarkers(unittest.TestCase):
 
     def test_marker_received_within_3s(self):
         ok = self._event.wait(timeout=3.0)
-        self.assertTrue(ok, "Did not receive /tomato_markers within 3 seconds")
+        self.assertTrue(ok, 'Did not receive /tomato_markers within 3 seconds')
         self.assertGreaterEqual(self._msg_count, 1)
